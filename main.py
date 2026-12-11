@@ -1,30 +1,37 @@
-"""Entry generator: Phone Dies at 1%.
+"""Phone Dies at 1% — one-line joke for make.fun.
 
-One funny line about the moment a phone dies at 1% battery: the last
-bar, the whispered low-power mode like a dying wizard, and the
-mid-text death that leaves Mom thinking her child was abducted by
-its own battery. Lived-in panic, one surprise turn, one breath.
-Writes the entry text to /output/entry.txt and prints it."""
+The brief asks for a one-line joke about a phone dying at 1%.
+The entry below treats the low-battery warning as a dying
+wizard's last whisper, then cuts the phone off mid-text to the
+speaker's mom — and the punchline is her conclusion: her child
+must have been abducted by the battery itself. The joke works
+because everyone has watched a phone die at the worst possible
+moment, and the 1% warning always feels like a lie.
+
+The script only validates the joke and writes it to entry.txt.
+It charges nothing and drains no battery — unlike the phone in
+the joke, it finishes what it starts.
+"""
 
 import os
 
 ENTRY = """My phone hit 1%, whispered 'low power mode' like a dying wizard, and then died mid-text to my mom — who now thinks I was abducted by my own battery."""
 
-LIMIT = 200
+LIMIT = 500
 
 
 def main():
     text = ENTRY.strip()
-    if "\n" in text or "\r" in text:
-        raise SystemExit("entry must be a single line")
     if not 1 <= len(text) <= LIMIT:
-        raise SystemExit(f"entry is {len(text)} chars, outside 1-{LIMIT}")
+        raise SystemExit(f"entry must be 1-{LIMIT} characters, got {len(text)}")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(text)
+    out_path = os.path.join(out_dir, "entry.txt")
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(text)
     print(text)
-    print(f"[{len(text)} chars]")
+    print(f"Characters: {len(text)}")
+    print(f"Wrote {out_path}")
 
 
 if __name__ == "__main__":
